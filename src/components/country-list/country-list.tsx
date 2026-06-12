@@ -1,8 +1,9 @@
 import type { Country } from '../../types';
-import { CountryCard } from '../country-card/country-card';
+import CountryCard  from '../country-card/country-card';
 import { getPopulationForYear, createYearDataMap } from '../../utils/data-transformers';
 
 import styles from './country-list.module.css';
+import { memo, useMemo } from 'react';
 
 type CountryListProps = {
   countries: Country[];
@@ -15,7 +16,7 @@ type CountryListProps = {
   onYearChange: (year: number) => void;
 };
 
-export const CountryList = ({
+const CountryList = ({
   countries,
   searchQuery,
   selectedColumns,
@@ -24,7 +25,7 @@ export const CountryList = ({
   sortField,
   sortOrder,
 }: CountryListProps) => {
-  const filteredCountries = countries
+  const filteredCountries = useMemo(()=>countries
     .filter((c) => {
       const matchesSearch = c.id.toLowerCase().includes(searchQuery.toLowerCase());
       const matchesRegion = !selectedRegion || c.data.some((d) => d.region === selectedRegion);
@@ -38,13 +39,13 @@ export const CountryList = ({
         const popB = getPopulationForYear(createYearDataMap(b.data), selectedYear) || 0;
         return sortOrder === 'asc' ? popA - popB : popB - popA;
       }
-    });
+    }),[countries, searchQuery, selectedRegion,sortField, selectedYear, sortOrder]);
 
   return (
     <div className={styles.countryList}>
-      {filteredCountries.map((country, index) => (
+      {filteredCountries.map((country) => (
         <CountryCard
-          key={index}
+          key={country.id}
           country={country}
           selectedYear={selectedYear}
           selectedColumns={selectedColumns}
@@ -53,3 +54,4 @@ export const CountryList = ({
     </div>
   );
 };
+export default memo(CountryList)
