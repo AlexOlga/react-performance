@@ -5,7 +5,7 @@ type SearchBarProps = {
   onChange: (value: string) => void;
 };
 
-export const SearchBar = ({ value, onChange }: SearchBarProps) => {
+const SearchBar = ({ value, onChange }: SearchBarProps) => {
   return (
     <div className={styles.container}>
       <label htmlFor="search" className={styles.label}>
@@ -22,3 +22,4 @@ export const SearchBar = ({ value, onChange }: SearchBarProps) => {
     </div>
   );
 };
+export default SearchBar;

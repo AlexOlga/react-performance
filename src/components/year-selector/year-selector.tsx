@@ -6,7 +6,7 @@ type YearSelectorProps = {
   onChange: (year: number) => void;
 };
 
-export const YearSelector = ({ year, years, onChange }: YearSelectorProps) => {
+const YearSelector = ({ year, years, onChange }: YearSelectorProps) => {
   return (
     <div className={styles.container}>
       <label htmlFor="year" className={styles.label}>
@@ -27,3 +27,4 @@ export const YearSelector = ({ year, years, onChange }: YearSelectorProps) => {
     </div>
   );
 };
+export default YearSelector;

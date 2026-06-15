@@ -47,7 +47,7 @@ export type YearData = {
 export type Country = {
   id: string;
   iso_code?: string;
-  data: YearData[];
+  data: YearData[]; 
 };
 
 export type ColumnOption = {
