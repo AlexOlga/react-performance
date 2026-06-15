@@ -7,24 +7,28 @@
 - **Commit duration**: 3.2 s
 - **Render duration**: 411 ms
 - **Screenshot**:
+  
 ![alt text](./performance-starter/screenshots/baseline/sort.png)
 ### Interaction B: Search countries
 
 - **Commit duration**: 2.3 s
 - **Render duration**: 26.9ms
-- **Screenshot**: 
+- **Screenshot**:
+  
 ![alt text](./performance-starter/screenshots/baseline/search.png)
 ### Interaction C: Change year
 
 - **Commit duration**: 3.3s
 - **Render duration**: 448 ms
-- **Screenshot**: 
+- **Screenshot**:
+- 
 ![alt text](./performance-starter/screenshots/baseline/change_year.png)
 ### Interaction D: Toggle column
 
 - **Commit duration**: 3.5 s
 - **Render duration**: 411ms
-- **Screenshot**: 
+- **Screenshot**:
+  
 ![alt text](./performance-starter/screenshots/baseline/toggle.png)
 
 ## 2. After Optimization
@@ -33,24 +37,28 @@
 - **Commit duration**: 3.6 s
 - **Render duration**: 482 ms
 - **Screenshot**:
+  
 ![alt text](./performance-starter/screenshots/optimization/sort.png)
 ### Interaction B: Search countries
 
 - **Commit duration**: 1.9 s
 - **Render duration**: 24.1ms
-- **Screenshot**: 
+- **Screenshot**:
+  
 ![alt text](./performance-starter/screenshots/optimization/search.png)
 ### Interaction C: Change year
 
 - **Commit duration**: 3.4s
 - **Render duration**: 513 ms
-- **Screenshot**: 
+- **Screenshot**:
+  
 ![alt text](./performance-starter/screenshots/optimization/change_year.png)
 ### Interaction D: Toggle column
 
 - **Commit duration**: 1.2 s
 - **Render duration**: 21.3ms
-- **Screenshot**: 
+- **Screenshot**:
+  
 ![alt text](./performance-starter/screenshots/optimization/toggle.png)
 
 ## 3. Performance Comparison
