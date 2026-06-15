@@ -1,4 +1,3 @@
-import { memo } from 'react';
 import styles from './year-selector.module.css';
 
 type YearSelectorProps = {
@@ -28,4 +27,4 @@ const YearSelector = ({ year, years, onChange }: YearSelectorProps) => {
     </div>
   );
 };
-export default memo(YearSelector);
+export default YearSelector;

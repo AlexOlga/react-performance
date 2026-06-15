@@ -1,4 +1,3 @@
-import { memo } from 'react';
 import styles from './search-bar.module.css';
 
 type SearchBarProps = {
@@ -23,4 +22,4 @@ const SearchBar = ({ value, onChange }: SearchBarProps) => {
     </div>
   );
 };
-export default memo(SearchBar);
+export default SearchBar;

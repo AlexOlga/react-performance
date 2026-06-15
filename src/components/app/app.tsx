@@ -125,7 +125,7 @@ export const App = () => {
 
       {/* Country List */}
      <CountryList
-        countries={data}
+        countries={data ?? []}
         searchQuery={state.searchQuery}
         selectedColumns={state.selectedColumns}
         selectedRegion={state.selectedRegion}

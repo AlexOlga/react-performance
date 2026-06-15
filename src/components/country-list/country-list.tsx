@@ -1,5 +1,4 @@
 import type { Country } from '../../types';
-// import CountryCard  from '../country-card/country-card';
 import { getPopulationForYear, createYearDataMap } from '../../utils/data-transformers';
 import { List } from 'react-window';
 import styles from './country-list.module.css';
@@ -27,8 +26,7 @@ const CountryList = ({
   sortOrder,
 }: CountryListProps) => {
   const filteredCountries = useMemo(
-    () =>
-      countries
+    () => (!countries) ? []: countries
         .filter((c) => {
           const matchesSearch = c.id.toLowerCase().includes(searchQuery.toLowerCase());
           const matchesRegion = !selectedRegion || c.data.some((d) => d.region === selectedRegion);
