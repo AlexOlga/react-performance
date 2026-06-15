@@ -8,7 +8,7 @@ import {
 import { formatNumber } from '../../utils/format-utils';
 
 import styles from './country-card.module.css';
-import { memo, useMemo } from 'react';
+import { memo } from 'react';
 
 type CountryCardProps = {
   country: Country;
@@ -17,9 +17,9 @@ type CountryCardProps = {
 };
 
 const CountryCard = ({ country, selectedYear, selectedColumns }: CountryCardProps) => {
-  const yearDataMap = useMemo(()=>createYearDataMap(country.data), [country.data]);
-  const population =  useMemo(()=>getPopulationForYear(yearDataMap, selectedYear),[yearDataMap, selectedYear]);
-  const co2 = useMemo(()=>getCo2ForYear(yearDataMap, selectedYear),[yearDataMap, selectedYear]);
+  const yearDataMap = createYearDataMap(country.data);
+  const population =  getPopulationForYear(yearDataMap, selectedYear);
+  const co2 = getCo2ForYear(yearDataMap, selectedYear);
 
   return (
     <div className={styles.card}>

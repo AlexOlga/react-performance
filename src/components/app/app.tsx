@@ -1,9 +1,9 @@
 import { useCallback, useMemo, useState } from 'react';
 import { useCo2Data } from '../../hooks/useCo2Data';
 import { LoadingSpinner } from '../loading-spinner/loading-spinner';
-import SearchBar  from '../search-bar/search-bar';
-import  YearSelector from '../year-selector/year-selector';
-import  CountryList  from '../country-list/country-list';
+import SearchBar from '../search-bar/search-bar';
+import YearSelector from '../year-selector/year-selector';
+import CountryList from '../country-list/country-list';
 import { ColumnModal } from '../column-modal/column-modal';
 import { getAvailableYears, getAvailableColumns } from '../../utils/data-transformers';
 
@@ -18,10 +18,9 @@ type AppState = {
   selectedColumns: string[];
   isColumnModalOpen: boolean;
 };
-
+const availableColumns = getAvailableColumns();
 export const App = () => {
   const { data, isLoading, error } = useCo2Data();
-
   const [state, setState] = useState<AppState>({
     searchQuery: '',
     selectedRegion: '',
@@ -31,10 +30,7 @@ export const App = () => {
     selectedColumns: ['year', 'population', 'co2', 'co2_per_capita'],
     isColumnModalOpen: false,
   });
-
-  const years = useMemo(()=>data ? getAvailableYears(data) : [], [data]);
-  const availableColumns = useMemo(()=>getAvailableColumns(),[]);
-
+  const years = useMemo(() => (data ? getAvailableYears(data) : []), [data]);
   const handleSearch = useCallback((value: string) => {
     setState((prev) => ({
       ...prev,
@@ -56,12 +52,12 @@ export const App = () => {
     }));
   }, []);
 
-  const handleSortOrderToggle =  useCallback(() => {
+  const handleSortOrderToggle = useCallback(() => {
     setState((prev) => ({
       ...prev,
       sortOrder: prev.sortOrder === 'asc' ? 'desc' : 'asc',
     }));
-  },[]);
+  }, []);
 
   const handleColumnToggle = useCallback((column: string) => {
     setState((prev) => ({
@@ -72,12 +68,13 @@ export const App = () => {
     }));
   }, []);
 
-  const handleModalToggle = useCallback( () => {
+  const handleModalToggle = useCallback(() => {
     setState((prev) => ({
+      ...prev,
       ...prev,
       isColumnModalOpen: !prev.isColumnModalOpen,
     }));
-  },[]);
+  }, []);
 
   if (isLoading) {
     return <LoadingSpinner />;
@@ -124,7 +121,7 @@ export const App = () => {
       </div>
 
       {/* Country List */}
-     <CountryList
+      <CountryList
         countries={data ?? []}
         searchQuery={state.searchQuery}
         selectedColumns={state.selectedColumns}

@@ -1,19 +1,20 @@
 import type { RowComponentProps } from 'react-window';
 import type { Country } from '../../types';
 import CountryCard from '../country-card/country-card';
+
 type RowData = {
   filteredCountries: Country[];
   selectedYear: number;
   selectedColumns: string[];
 };
 
-export default function RowComponent({
+const RowComponent=({
   index,
   filteredCountries,
   selectedYear,
   selectedColumns,
   style,
-}: RowComponentProps<RowData>) {
+}: RowComponentProps<RowData>)=> {
   const country = filteredCountries[index];
   return (
     <div style={style}>
@@ -25,3 +26,4 @@ export default function RowComponent({
     </div>
   );
 }
+export default RowComponent;

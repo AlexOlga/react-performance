@@ -25,47 +25,25 @@ const CountryList = ({
   sortField,
   sortOrder,
 }: CountryListProps) => {
-  const populationsCountries = useMemo(() => {
-  if (!countries) {return []};
 
-  return countries.map((c) => {
-    const yearMap = createYearDataMap(c.data);
-    const population = getPopulationForYear(yearMap, selectedYear) || 0;
-
-    return {
-      ...c,
-      population: population,
-    };
-  });
-}, [countries, selectedYear]);
-const filteredCountries = useMemo(() => {
-  return populationsCountries
+ const filteredCountries = useMemo(() => countries
     .filter((c) => {
       const matchesSearch = c.id.toLowerCase().includes(searchQuery.toLowerCase());
-
-      const matchesRegion =
-        !selectedRegion || c.data.some((d) => d.region === selectedRegion);
-
+      const matchesRegion = !selectedRegion || c.data.some((d) => d.region === selectedRegion);
       return matchesSearch && matchesRegion;
     })
     .sort((a, b) => {
       if (sortField === 'name') {
-        return sortOrder === 'asc'
-          ? a.id.localeCompare(b.id)
-          : b.id.localeCompare(a.id);
+        return sortOrder === 'asc' ? a.id.localeCompare(b.id) : b.id.localeCompare(a.id);
+      } else {
+       const popA = getPopulationForYear(createYearDataMap(a.data), selectedYear) || 0;
+       const popB = getPopulationForYear(createYearDataMap(b.data), selectedYear) || 0;   
+        return sortOrder === 'asc' ? popA - popB : popB - popA;
       }
-
-      return sortOrder === 'asc'
-        ? a.population - b.population
-        : b.population - a.population;
-    });
-}, [populationsCountries, searchQuery, selectedRegion, sortField, sortOrder]);
-
-  const rowHeight = useMemo(() => {
-    const baseHeight = 150;
+    }),[countries, selectedRegion, sortOrder, searchQuery, sortField, selectedYear ])
+     const baseHeight = 150;
     const rowPerColumn = 37;
-    return baseHeight + selectedColumns.length * rowPerColumn;
-  }, [selectedColumns]);
+  const rowHeight = baseHeight + selectedColumns.length * rowPerColumn;  
 
   return (
     <div className={styles.countryList}>
